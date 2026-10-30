@@ -13,10 +13,7 @@ export const HeroWorks = ({ title, subtitle }) => {
                 <div className="hero__content">
 
                     <div className="hero__title">
-                        <h1>
-                            {title}
-                        </h1>
-
+                        <h1>{title}</h1>
                         <p>{subtitle}</p>
                     </div>
 

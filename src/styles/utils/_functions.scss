@@ -1,9 +1,14 @@
+//modulo matematico
 @use 'sass:math';
 
+//Convierte un valor numérico dado en píxeles a su equivalente en rem
+//(relativo a la raíz del documento, generalmente 16px).
 @function rem($pixel) {
   @if math.is-unitless($pixel) {
     @return math.div($pixel, 16) * 1rem;
-  } @else {
+  }
+
+  @else {
     @error 'Don\'t use units when using the rem() function; only numbers.';
   }
 }
@@ -11,7 +16,9 @@
 @function em($pixel) {
   @if math.is-unitless($pixel) {
     @return math.div($pixel, 16) * 1em;
-  } @else {
+  }
+
+  @else {
     @error 'Don\'t use units when using the em() function; only numbers.';
   }
 }

@@ -1,5 +1,8 @@
 import { HERO_IMG } from "../styles/utils/data"
 
+//import de contenido
+import { TEXT_HEADER } from "../styles/utils/data"
+
 export const Header = () => {
     return (
         <div className="wrapper has-padding">
@@ -9,10 +12,11 @@ export const Header = () => {
                 {/* hero-content */}
                 <div className="hero-content" data-reveal="left">
                     <h1 className="h1 hero-title">
-                        Hola, me llamo david y bi
+                        {TEXT_HEADER.title}
                     </h1>
                 </div>
 
+                {/* hero-img */}
                 <video
                     src={HERO_IMG.image}
                     className="hero-img"

@@ -31,7 +31,7 @@
     display: block;
     justify-self: center;
     align-self: end;
-    width: min(84vw, 22rem);
+    width: min(80vw, 22rem);
     height: auto;
     margin: 0;
     padding: 0;
@@ -50,7 +50,7 @@
       background-color: rgb(255, 255, 255);
 
       .hero-title {
-        font-size: 2rem;
+        font-size: var(--fs-2xl);
 
       }
 
@@ -99,7 +99,11 @@
     &.hero {
       background-color: green;
 
+    }
 
+    .hero-img {
+      width: min(65%, 50rem);
+      align-self: end;
     }
   }
 }

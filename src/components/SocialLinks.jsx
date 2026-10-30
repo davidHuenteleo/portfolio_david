@@ -1,4 +1,4 @@
-import { BENTO_IMG } from "../styles/utils/data"
+import { PROFILE_IMG } from "../styles/utils/data"
 import '../styles/components/_social-links.scss';
 
 export const SocialLinks = () => {
@@ -12,8 +12,8 @@ export const SocialLinks = () => {
                     <h1>Sobre mi</h1>
                     <p>Revisa mi cv</p>
                     <img
-                        src={BENTO_IMG.image}
-                        alt={BENTO_IMG.title || "bento-img"}
+                        src={PROFILE_IMG.images[0]}
+                        alt={PROFILE_IMG.title || "bento-img"}
                         className="bento-img"
                     />
                 </div>
@@ -29,8 +29,8 @@ export const SocialLinks = () => {
 
 
                     <img
-                        src={BENTO_IMG.image}
-                        alt={BENTO_IMG.title || "bento-img"}
+                        src={PROFILE_IMG.images[0]}
+                        alt={PROFILE_IMG.title || "bento-img"}
                         className="bento-img"
                     />
                 </div>
