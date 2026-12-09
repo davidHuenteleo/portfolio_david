@@ -5,6 +5,7 @@
 
     svg,
     .background {
+        fill: aqua;
         position: fixed;
         height: calc(100vh + 600px);
         width: 100vw;
@@ -15,7 +16,7 @@
     }
 
     .background {
-        background-color: black;
+        background-color: rgb(255, 0, 0);
         transition: opacity 0s linear 0.1s;
     }
 

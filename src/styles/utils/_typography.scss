@@ -1,0 +1,39 @@
+@use 'functions' as fn;
+@use 'mixins' as mx; // o donde tengas fs-fluid
+
+@mixin text-h1 {
+    font-family: var(--font-family-display, var(--font-family-base));
+    @include mx.fs-fluid(fn.rem(375), fn.rem(1200), fn.rem(36), fn.rem(48));
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+}
+
+@mixin text-h2 {
+    font-family: var(--font-family-display, var(--font-family-base));
+    @include mx.fs-fluid(fn.rem(375), fn.rem(1200), fn.rem(28), fn.rem(36));
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+}
+
+@mixin text-bio {
+    font-family: var(--font-family-base);
+    @include mx.fs-fluid(fn.rem(375), fn.rem(1200), fn.rem(16), fn.rem(18));
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-relaxed);
+    letter-spacing: var(--tracking-normal);
+    color: var(--color-text-secondary, var(--color-text));
+    max-width: 65ch;
+}
+
+@mixin text-secondary-gray {
+    font-family: var(--font-family-base);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-normal);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-muted, var(--color-text));
+}
