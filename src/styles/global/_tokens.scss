@@ -1,87 +1,95 @@
+// =========================================================================
+// TOKENS PRIMITIVOS (Variables base de diseño)
+// =========================================================================
+
 :root {
-  /* Escala de espaciado */
-  --space-1: 0.25rem;
-  /* 4px */
-  --space-2: 0.5rem;
-  /* 8px */
-  --space-3: 0.75rem;
-  /* 12px */
-  --space-4: 1rem;
-  /* 16px */
-  --space-5: 1.5rem;
-  /* 24px */
-  --space-6: 2rem;
-  /* 32px */
-  --space-7: 2.5rem;
-  /* 40px */
-  --space-8: 3rem;
-  /* 48px */
-  --space-9: 3.75rem;
-  /* 60px */
 
-  /* Radios */
-  --radius-sm: 0.25rem;
-  /* 4px */
-  --radius-md: 0.5rem;
-  /* 8px */
-  --radius-lg: 1rem;
-  /* 16px */
+  // -----------------------------------------------------------------------
+  // 1. TIPOGRAFÍA (Prioridad máxima: jerarquía y legibilidad)
+  // -----------------------------------------------------------------------
+  --font-family-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif; // Titulares y marca
+  --font-family-base: 'Sora', Arial, Helvetica, sans-serif; // Cuerpo y UI general
 
-  /* Sombras */
-  --shadow-1: 0 1px 2px hsl(0 0% 0% / 0.15);
-  --shadow-2: 0 4px 12px hsl(0 0% 0% / 0.20);
+  --fs-4xl: 3rem; // 48px — Hero / H1 principal
+  --fs-3xl: 2.5rem; // 40px — Secciones destacadas
+  --fs-2xl: 2rem; // 32px — H2
+  --fs-xl: 1.5rem; // 24px — H3
+  --fs-lg: 1.25rem; // 20px — Subtítulos
+  --fs-md: 1.125rem; // 18px — Lead / párrafos destacados
+  --fs-base: 1rem; // 16px — Base de lectura
+  --fs-sm: 0.875rem; // 14px — UI secundaria
+  --fs-xs: 0.75rem; // 12px — Captions / legal
 
-  /* Z-index */
-  --z-base: 0;
-  --z-dropdown: 1000;
-  --z-sticky: 1100;
-  --z-modal: 1200;
-  --z-toast: 1300;
+  --fw-regular: 400; // Texto corrido
+  --fw-medium: 500; // Énfasis suave / labels
+  --fw-semibold: 600; // Botones / encabezados cortos
+  --fw-bold: 700; // Títulos de alto impacto
 
-  /* Tipografía */
-  --font-family-base: Arial, Helvetica, sans-serif;
+  --lh-tight: 1.1; // Títulos grandes H1, H2
+  --lh-snug: 1.25; // Subtítulos H3, H4
+  --lh-normal: 1.5; // Párrafos cortos y UI
+  --lh-relaxed: 1.75; // Biografías y bloques largos
 
-  /* Tipografía - Tamaños (Font Size) */
+  --tracking-tight: -0.02em; // Titulares grandes en negrita
+  --tracking-normal: 0em; // Texto estándar y lectura
+  --tracking-wide: 0.05em; // Mayúsculas o badges
+  --tracking-wider: 0.1em; // Etiquetas sutiles o metadata
 
-  --fs-xs: 0.75rem;
-  /* 12px */
+  // -----------------------------------------------------------------------
+  // 2. ESPACIADOS (Ritmo vertical y horizontal del layout)
+  // -----------------------------------------------------------------------
+  --space-0: 0; // 0px
+  --space-1: 0.25rem; // 4px  — Micro-separación
+  --space-2: 0.5rem; // 8px  — Tags / controles compactos
+  --space-3: 0.75rem; // 12px — Campos / grupos cortos
+  --space-4: 1rem; // 16px — Padding base de cards
+  --space-5: 1.5rem; // 24px — Separación interna media
+  --space-6: 2rem; // 32px — Entre bloques o cards
+  --space-7: 2.5rem; // 40px — Aire en contenedores
+  --space-8: 3rem; // 48px — Separación de subsecciones
+  --space-9: 3.75rem; // 60px — Ritmo amplio
 
-  --fs-sm: 0.875rem;
-  /* 14px */
+  --space-section-sm: 2.5rem; // 40px — Sección compacta (móvil)
+  --space-section-md: 5rem; // 80px — Sección estándar
+  --space-section-lg: 9rem; // 144px — Hero / cierres editoriales
 
-  --fs-base: 1rem;
-  /* 16px */
+  // -----------------------------------------------------------------------
+  // 3. RADIOS (Forma y coherencia con la estética del portafolio)
+  // -----------------------------------------------------------------------
+  --radius-none: 0; // Bordes rectos
+  --radius-2xs: 0.125rem; // 2px  — Micro-resaltadores (em / kbd)
+  --radius-sm: 0.25rem; // 4px  — Tags, chips, inputs compactos
+  --radius-md: 0.5rem; // 8px  — Botones, tooltips, selects
+  --radius-lg: 1rem; // 16px — Cards estándar, modales
+  --radius-xl: 1.5rem; // 24px — Cards destacadas, bento
+  --radius-2xl: 2rem; // 32px — Contenedores hero / paneles
+  --radius-pill: 9999px; // Píldoras, badges, avatares
 
-  --fs-md: 1.125rem;
-  /* 18px */
+  // -----------------------------------------------------------------------
+  // 4. SOMBRAS (Elevación y separación sobre superficies)
+  // -----------------------------------------------------------------------
+  --shadow-none: none; // Sin elevación
+  --shadow-sm: 0 1px 2px hsl(221 39% 11% / 0.06), 0 1px 1px hsl(0 0% 0% / 0.04); // Chips, inputs, botones secundarios
+  --shadow-md: 0 4px 10px -2px hsl(221 39% 11% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.05); // Cards, dropdowns, tooltips
+  --shadow-lg: 0 16px 32px -8px hsl(221 39% 11% / 0.14), 0 4px 12px -4px hsl(0 0% 0% / 0.06); // Modales, popovers, barras
+  --shadow-ring: inset 0 0 0 1px hsl(221 39% 11% / 0.08); // Borde sutil sin depender de sombra
 
-  --fs-lg: 1.25rem;
-  /* 20px */
-
-  --fs-xl: 1.5rem;
-  /* 24px */
-
-  --fs-2xl: 2rem;
-  /* 32px */
-
-  --fs-3xl: 2.5rem;
-  /* 40px */
-
-  --fs-4xl: 3rem;
-  /* 48px */
-
-
-  /* Tipografía weights */
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  // -----------------------------------------------------------------------
+  // 5. Z-INDEX (Capas de apilamiento globales)
+  // -----------------------------------------------------------------------
+  --z-base: 0; // Flujo normal
+  --z-dropdown: 1000; // Menús desplegables / selects
+  --z-sticky: 1100; // Headers o barras pegajosas
+  --z-modal: 1200; // Diálogos y overlays
+  --z-toast: 1300; // Notificaciones flotantes
 
   /* Container mi portfolio mide 1440px */
   --container-max: 90rem;
-  /* 1440px */
+
 
   /* Motion */
   --duration-1: 150ms;
   --duration-2: 250ms;
   --easing-standard: cubic-bezier(.2, .8, .2, 1);
+
 }

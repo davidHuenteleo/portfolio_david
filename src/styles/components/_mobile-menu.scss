@@ -1,0 +1,110 @@
+@use '../utils' as u;
+
+.mobile-nav {
+  --mn-first-color: hsl(220, 90%, 52%);
+  --mn-black-color: hsl(220, 16%, 12%);
+  --mn-white-color: hsl(0, 0%, 100%);
+
+  position: fixed;
+  top: 1rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: var(--z-dropdown);
+
+  background-color: var(--mn-black-color);
+  border-radius: 4rem;
+  padding: 0.85rem 1.25rem;
+  box-shadow: 0 2px 16px hsla(220, 90%, 8%, 0.3);
+  transition: width 0.4s, padding 0.5s;
+
+  &__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo,
+  &__link {
+    color: var(--mn-white-color);
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: var(--font-weight-semibold);
+    transition: color 0.4s, opacity 0.4s;
+
+    &:hover {
+      color: var(--mn-first-color);
+    }
+  }
+
+  &__logo {
+    font-size: var(--fs-md);
+  }
+
+  &__toggle,
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--mn-white-color);
+    border: none;
+    background: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  &__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  &__menu {
+    position: fixed;
+    top: -120%;
+    left: 1rem;
+    right: 1rem;
+    z-index: var(--z-sticky);
+
+    background-color: var(--mn-black-color);
+    padding-block: 4rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 2px 16px hsla(220, 90%, 8%, 0.3);
+    transition: top 0.4s;
+
+    &.show-menu {
+      top: 1rem;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+  }
+
+  &__button {
+    display: inline-block;
+    background-color: var(--mn-first-color);
+    color: var(--mn-white-color);
+    padding: 1rem 2rem;
+    margin-inline: auto;
+    border-radius: 4rem;
+
+    &:hover {
+      color: var(--mn-white-color);
+      opacity: 0.9;
+    }
+  }
+
+  // Efecto al hacer scroll hacia abajo (> 800px)
+  &.scroll-nav {
+    padding-inline: 2rem;
+  }
+}

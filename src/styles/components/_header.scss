@@ -1,109 +1,140 @@
-@use '../utils' as u;
+@use '../utils' as u; // --- puede que no sea necesario tener esto ---
 
 .header {
-  // Contenedor para el header
+
+  // --- Posicionamiento ---
   position: relative;
-  height: 64svh;
 
-  // `svh` evita saltos visuales por la barra del navegador móvil.
-  min-height: 65svh;
-
+  // --- Tamaño y espaciado ---
+  height: 65svh;
+  min-height: 65svh; // `svh` evita saltos visuales por la barra del navegador móvil
 
   &.hero {
+    // --- Layout ---
     display: grid;
     grid-template-rows: 1fr auto;
     gap: 0;
+
+    // --- Comportamiento ---
     overflow: hidden;
   }
 
   .hero-content {
+    // --- Posicionamiento ---
     position: relative;
-    align-self: end;
     z-index: 1;
-  }
 
-  .hero-title {
-    //margin: 10px;
-    padding: var(--space-6) var(--space-4);
+    // --- Layout ---
+    align-self: center;
+    justify-self: end;
   }
 
   .hero-img {
+
+    // --- Layout ---
     display: block;
     justify-self: center;
     align-self: end;
+
+    // --- Tamaño y espaciado ---
     width: min(80vw, 22rem);
     height: auto;
     margin: 0;
     padding: 0;
 
-    // Solo es necesario si el video tiene dimensiones fijas.
-    object-fit: contain;
+    // --- Comportamiento / Media ---
+    object-fit: contain; // Solo es necesario si el video tiene dimensiones fijas
+  }
+
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    text-decoration: none;
+    color: inherit;
+
+    &__text {
+      font-family: "Reenie Beanie", cursive;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    &__icon {
+      width: 2.5rem;
+      height: auto;
+    }
   }
 
 
-  //para ver las medidas ir a -> /utils/_mixins.scss
 
-  //estilos mobile
+  // ========================================================================
+  // BREAKPOINTS (ver medidas en /utils/_mixins.scss)
+  // ========================================================================
+
+  // --- Mobile ---
   @include u.breakpoint-down(small) {
-
     &.hero {
-      background-color: rgb(255, 255, 255);
 
       .hero-title {
-        font-size: var(--fs-2xl);
-
+        // --- Tipografía ---
+        font-size: var(--fs-xs);
       }
 
       .hero-img {
+        // --- Tamaño y espaciado ---
         width: min(85%, 28rem);
-        align-self: end;
       }
+
+      // --- Apariencia ---
+      background-color: rgb(118, 26, 26);
+
     }
   }
 
-  //estilos tablet
+
+  // --- Mobile grande / Phablet (480px - 699px) ---
+  @include u.breakpoint(small) {
+    &.hero {
+
+      // --- Apariencia ---
+      background-color: var(--color-bg);
+    }
+  }
+
+
+  // --- Tablet ---
   @include u.breakpoint(medium) {
     &.hero {
-      background-color: rgb(153, 153, 153);
+      // --- Layout !Desde este punto hacia adelante se utiliza---
+      grid-template-columns: 1fr 1fr;
 
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: 1fr;
-      gap: var(--space-8);
-    }
+      .hero-img {
+        // --- Tamaño y espaciado ---
+        width: min(50%, 80rem);
+      }
 
-    .hero-content {
-      align-self: end;
-    }
 
-    .hero-title {
-      padding: var(--space-6);
-    }
-
-    .hero-img {
-      width: min(100%, 80rem);
-      align-self: end;
     }
   }
 
-  //estilos laptop
+
+  // --- Laptop ---
   @include u.breakpoint(large) {
-    &.hero {
-      background-color: purple;
-
-
-    }
+    &.hero {}
   }
 
-  //estilos desktop
+
+  // --- Desktop ---
   @include u.breakpoint(x-large) {
     &.hero {
-      background-color: green;
 
-    }
+      .hero-img {
+        // --- Tamaño y espaciado ---
+        width: min(85%, 50rem);
+      }
 
-    .hero-img {
-      width: min(65%, 50rem);
-      align-self: end;
     }
   }
 }

@@ -1,6 +1,8 @@
 /*importaciones*/
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../styles/components/_navbar.scss';
+import MobileMenu from './MobileMenu';
+import { NAVBAR_ICONS } from '../styles/utils/data';
 
 /*Framer Motion*/
 import { motion } from 'framer-motion';
@@ -8,27 +10,56 @@ import { motion } from 'framer-motion';
 /*React Router*/
 import { NavLink, useLocation } from 'react-router-dom';
 
-export const Navbar = () => {
+const MOBILE_QUERY = '(max-width: 699.98px)';
 
-  // Armado de componentes
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    const handleChange = (event) => setIsMobile(event.matches);
+
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  return isMobile;
+};
+
+export const Navbar = () => {
+  const isMobile = useIsMobile();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  if (isMobile) {
+    return <MobileMenu routes={routes} />;
+  }
+
+  // Armado de componentes (desktop / tablet)
   return (
     <nav className="wrapper has-padding">
 
-      <div className="navbar">
+        <div className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
 
-        {/* Icono izquierda */}
-        <div className="navbar__icon navbar__icon--left">
-          <IconLeft />
+          {/* Icono izquierda */}
+          <div className="navbar__icon navbar__icon--left">
+            <IconLeft />
+          </div>
+
+          {/* Componente central */}
+          <SlideTabs />
+
+          {/* Icono derecha */}
+          <div className="navbar__icon navbar__icon--right">
+            <IconRight />
+          </div>
         </div>
-
-        {/* Componente central */}
-        <SlideTabs />
-
-        {/* Icono derecha */}
-        <div className="navbar__icon navbar__icon--right">
-          <IconRight />
-        </div>
-      </div>
 
     </nav>
   )
@@ -36,42 +67,13 @@ export const Navbar = () => {
 
 // Componente para el icono izquierdo
 const IconLeft = () => {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      className="icon"
-    >
-      {/* Ejemplo: icono de menú hamburguesa */}
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  )
-}
+  return <img src={NAVBAR_ICONS.left} alt="Logo David" className="icon" />;
+};
 
 // Componente para el icono derecho
 const IconRight = () => {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      className="icon"
-    >
-      {/* Ejemplo: icono de búsqueda */}
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.35-4.35"></path>
-    </svg>
-  )
-}
+  return <img src={NAVBAR_ICONS.right} alt="Dribbble" className="icon" />;
+};
 
 const routes = [
   { to: '/', label: 'Inicio' },
@@ -118,11 +120,11 @@ const Tab = ({ children, to, setPosition, scrollTo }) => {
   const ref = useRef(null)
   const location = useLocation()
 
-  const handleClick = () => {
+  const handleClick = (event) => {
     const alreadyOnTarget =
       scrollTo &&
-      location.pathname === '/';
-    location.hash === `#${scrollTo}`;
+      location.pathname === '/' &&
+      location.hash === `#${scrollTo}`;
 
     if (alreadyOnTarget) {
       event.preventDefault();

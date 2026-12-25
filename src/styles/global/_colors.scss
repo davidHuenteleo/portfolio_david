@@ -1,12 +1,15 @@
 :root {
-  /* Tema oscuro con mejor contraste global */
 
-  --color-bg: hsl(0, 0%, 73%);
-  /* fondo*/
-  --color-header-bg: hsl(240, 19%, 7%);
-  /* mantiene encabezado oscuro */
-  --color-text: hsl(0, 0%, 0%);
-  /* texto claro legible sobre fondo oscuro */
-  --color-accent: hsl(296, 99%, 42%);
-  --color-highlight: hsl(296, 99%, 30%);
+  /* Tema claro base con superficie gris muy suave */
+  --color-bg: hsl(0, 0%, 95%); // #F3F3F3
+
+  /* Texto principal oscuro de alto contraste sobre --color-bg */
+  --text-primary: hsl(221, 39%, 11%); // #111827
+
+  /* Texto secundario para subtítulos, descripciones o metadatos */
+  --text-secondary: hsl(215, 14%, 34%); // #4B5563
+
+  /* Texto atenuado para ayudas, placeholders o etiquetas discretas */
+  --text-muted: hsl(220, 9%, 46%); // #6B7280
+
 }

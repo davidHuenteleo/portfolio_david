@@ -2,14 +2,13 @@
 
 
 .footer {
-  text-align: center;
-  padding-block: var(--space-7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5);
 
   @include u.breakpoint(medium) {
-    padding-block: var(--space-5);
+    padding-block: var(--space-section-lg);
   }
 
-  p {
-    margin: 0;
-  }
 }

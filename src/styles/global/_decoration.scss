@@ -1,11 +1,53 @@
+// =========================================================================
+// Decoration
+// =========================================================================
+
 .rounded {
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: clip;
 }
 
 em {
   font-style: normal;
-  background: var(--color-highlight);
-  padding-inline: 0.15em;
+  color: var(--color-text-on-highlight, inherit);
+  padding-inline: 0.2em;
   border-radius: var(--radius-sm);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+// =========================================================================
+// Spacing utilities (margins)
+// =========================================================================
+
+.u-mt-0 {
+  margin-top: 0;
+}
+
+.u-mt-1 {
+  margin-top: var(--space-4);
+}
+
+.u-mt-2 {
+  margin-top: var(--space-6);
+}
+
+.u-mt-3 {
+  margin-top: var(--space-8);
+}
+
+.u-mb-0 {
+  margin-bottom: 0;
+}
+
+.u-mb-1 {
+  margin-bottom: var(--space-4);
+}
+
+.u-mb-2 {
+  margin-bottom: var(--space-6);
+}
+
+.u-mb-3 {
+  margin-bottom: var(--space-8);
 }

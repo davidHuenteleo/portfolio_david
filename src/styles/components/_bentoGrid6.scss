@@ -1,16 +1,8 @@
 @use '../utils' as u;
 
-.title {
-
-    text-align: center;
-    padding-block: 48px;
-
-    background-color: aqua;
-}
-
 .BentoGrid6 {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     max-inline-size: 1200px;
     margin-inline: auto;
 
@@ -29,18 +21,37 @@
             "three four"
             "three four"
             "five six";
-
-        background-color: rgb(255, 255, 255);
     }
 
 }
 
+/*styles general para todas las cards*/
 
 .BentoGrid6>* {
-    color: rgb(171, 74, 29);
+    text-decoration: none;
+    color: inherit;
+
+    // ...tus estilos actuales
+
+    h3 {
+        font-size: var(--fs-md); // 18px
+        font-weight: var(--fw-regular); // o el peso que uses
+        margin: 0;
+        margin-bottom: 12px;
+
+
+    }
+
+    p {
+        font-size: var(--fs-2xl); // 32px (el más cercano a 34px)
+        line-height: var(--lh-tight);
+        margin: 0;
+    }
+
     padding: 32px;
-    background-color: rgb(255, 0, 0);
     border-radius: 21px;
+
+    background-color: rgb(255, 255, 255);
 
     /*hacer un crop a la imagen interior*/
     overflow: clip;
@@ -52,61 +63,110 @@
     text-align: start;
 }
 
-/*styles por cards*/
+.BentoGrid6>*>div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
 
+.BentoGrid6 .bento-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/*styles por cards*/
 .BentoGrid6 img {
     max-width: 100%;
-
-    border: solid red 4px;
 }
 
 /*styles por cards*/
 
 .BentoGrid6> :nth-child(1) {
     grid-area: one;
-
-
     height: 40vh;
 
+    align-content: space-between;
+    padding-bottom: 0;
 
-    background-color: rgb(255, 255, 255);
-
+    .bento-img {
+        justify-self: center;
+        align-self: end;
+    }
 }
 
 .BentoGrid6> :nth-child(2) {
     grid-area: two;
+    height: 280px; //o usar em
+    position: relative;
+    overflow: visible;
+    align-content: end;
 
-    height: 230px;
+    // Orden entre imagen y bloque de texto:
+    .bento-img {
+        order: 2;
+        position: absolute;
+        top: -130px;
+        right: -0px;
+        width: 400px;
+        pointer-events: none;
+    }
 
-    background-color: rgb(138, 30, 30);
+    .bento-footer {
+        order: 1;
+    }
 
+    // Orden entre h3 y p dentro del texto:
+    .bento-footer>div {
+        display: flex;
+        flex-direction: column;
+
+        h3 {
+            order: 1;
+        }
+
+        p {
+            order: 2;
+        }
+    }
 }
 
 .BentoGrid6> :nth-child(3) {
     grid-area: three;
+    align-content: space-between;
+    padding-bottom: 0;
 
-    background-color: rgb(138, 30, 30);
-
+    .bento-img {
+        justify-self: center;
+        align-self: end;
+    }
 }
 
 .BentoGrid6> :nth-child(4) {
     grid-area: four;
+    align-content: space-between;
+    padding-bottom: 0;
 
-
-    background-color: rgb(216, 25, 175);
-
+    .bento-img {
+        justify-self: center;
+        align-self: end;
+    }
 }
 
 .BentoGrid6> :nth-child(5) {
     grid-area: five;
-
-    background-color: rgb(171, 176, 19);
-
+    background-color: transparent;
+    border: 2px dashed rgba(255, 255, 255, 0.8);
+    min-height: 500px;
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
 .BentoGrid6> :nth-child(6) {
     grid-area: six;
-
-    background-color: rgb(216, 25, 175);
-
+    background-color: transparent;
+    border: 2px dashed rgba(255, 255, 255, 0.8);
+    min-height: 230px;
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
