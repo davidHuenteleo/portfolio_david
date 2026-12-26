@@ -7,7 +7,7 @@ import Herocover from '../components/Herocover'
 // Importar componentes desde la carpeta components
 import { Footer } from '../components/Footer'
 
-import { HERO_WORK } from '../styles/utils/data'
+import { HERO_WORK, PROJECTS_HERO } from '../styles/utils/data'
 
 export const BCHProject = () => {
 
@@ -16,8 +16,8 @@ export const BCHProject = () => {
             <Curve>
 
                 <HeroWork
-                    title="Banco de Chile"
-                    subtitle="Marketplace con Delivery de última milla"
+                    title={PROJECTS_HERO.bch.title}
+                    subtitle={PROJECTS_HERO.bch.subtitle}
                 />
 
                 <Herocover

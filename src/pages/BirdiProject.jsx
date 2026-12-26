@@ -1,7 +1,7 @@
 // Importar componentes desde la carpeta components
 import HeroWork from '../components/HeroWorks'
 import { Footer } from '../components/Footer'
-import { HERO_WORK } from '../styles/utils/data'
+import { HERO_WORK, PROJECTS_HERO } from '../styles/utils/data'
 import Curve from '../components/Curve'
 import Herocover from '../components/Herocover'
 import SocialLinks from '../components/SocialLinks'
@@ -13,8 +13,8 @@ export const BirdiProject = () => {
             <Curve>
 
                 <HeroWork
-                    title="Birdi"
-                    subtitle="Descripción del proyecto Birdi"
+                    title={PROJECTS_HERO.birdi.title}
+                    subtitle={PROJECTS_HERO.birdi.subtitle}
                 />
 
                 <Herocover

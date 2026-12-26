@@ -13,7 +13,10 @@
 body {
   margin: 0;
   font-family: var(--font-family-base);
-  background: var(--color-bg);
+  background-image: radial-gradient(79.68% 79.68% at 49.97% 0%,
+      rgba(0, 40, 132, 0.14) 0%,
+      rgba(255, 255, 255, 0) 100%);
+  background-repeat: no-repeat;
   color: var(--color-text);
 }
 

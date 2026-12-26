@@ -1,8 +1,6 @@
 @use '../utils' as u;
 
 .wrapper {
-
-  background-color: var(--color-bg);
   /*Phone*/
   width: min(100% - var(--space-7), var(--container-max));
   margin-inline: auto;

@@ -1,44 +1,65 @@
-import { PROFILE_IMG } from "../styles/utils/data"
-import '../styles/components/_social-links.scss';
+import { TEXT_SOCIAL_LINKS } from "../styles/utils/data";
+import Button from "./Button";
+import "../styles/components/_social-links.scss";
 
 export const SocialLinks = () => {
+    const { card1, card2 } = TEXT_SOCIAL_LINKS;
+
     return (
-        <nav className="wrapper has-padding">
+        <section className="wrapper has-padding">
 
             <div className="BentoSocial">
 
-                {/* grid 01 */}
-                <div>
-                    <h1>Sobre mi</h1>
-                    <p>Revisa mi cv</p>
-                    <img
-                        src={PROFILE_IMG.images[0]}
-                        alt={PROFILE_IMG.title || "bento-img"}
-                        className="bento-img"
-                    />
-                </div>
+                {/* Card 1: Sobre mí / CV */}
+                <div className="BentoSocial__card BentoSocial__card--cv">
 
-
-                {/* grid 02 */}
-                <div>
-                    <h1>David Huenteleo</h1>
-                    <h6>@DavidHuenteleo</h6>
-
-                    <h5>Historias y aprendisaje que comparto cada dia</h5>
-
-
+                    <div className="BentoSocial__content">
+                        <h2>{card1.title}</h2>
+                        <p>{card1.subtitle}</p>
+                        <Button href="/sobre-mi" external={false} variant="secondary" size="md">
+                            Revisar ›
+                        </Button>
+                    </div>
 
                     <img
-                        src={PROFILE_IMG.images[0]}
-                        alt={PROFILE_IMG.title || "bento-img"}
-                        className="bento-img"
+                        src={card1.image}
+                        alt={card1.title}
+                        className="BentoSocial__cv-img"
                     />
+
                 </div>
 
+                {/* Card 2: X / Twitter */}
+                <div className="BentoSocial__card BentoSocial__card--social">
+
+                    <div className="BentoSocial__profile">
+                        <img
+                            src={card2.image}
+                            alt={card2.title}
+                            className="BentoSocial__avatar"
+                        />
+                        <div>
+                            <h2>{card2.title}</h2>
+                            <span>{card2.handle}</span>
+                        </div>
+                    </div>
+
+                    <p className="BentoSocial__bio">{card2.description}</p>
+
+                    <div>
+                        <Button
+                            href="https://x.com/DavidHuenteleo"
+                            variant="secondary"
+                            size="md"
+                        >
+                            Revisar mis tweets ›
+                        </Button>
+                    </div>
+
+                </div>
             </div>
-        </nav>
-    )
-}
-
+        </section>
+    );
+};
 
 export default SocialLinks;

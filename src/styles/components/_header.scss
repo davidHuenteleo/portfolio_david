@@ -95,13 +95,7 @@
 
 
   // --- Mobile grande / Phablet (480px - 699px) ---
-  @include u.breakpoint(small) {
-    &.hero {
-
-      // --- Apariencia ---
-      background-color: var(--color-bg);
-    }
-  }
+  @include u.breakpoint(small) {}
 
 
   // --- Tablet ---

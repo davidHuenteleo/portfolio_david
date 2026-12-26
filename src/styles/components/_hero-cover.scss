@@ -2,17 +2,11 @@
 
 
 .heroCover {
-    border: solid 5px #86b586;
-
-
-    background-color: rgb(66, 188, 55);
 
     //responsive
     // Estilos SOLO para pantallas MENORES a 'medium' (aprox < 700px)
     @include u.breakpoint-down('medium') {
         padding: 1rem; // Menos padding en móviles
-        background-color: rgb(18, 157, 27); // Fondo rojo solo en móviles`   
-
     }
 }
 
@@ -24,8 +18,6 @@
 
     margin-top: 8rem;
     margin-bottom: 2rem;
-
-    border: solid 6px rgb(195, 192, 183);
 }
 
 
@@ -39,8 +31,6 @@
 .hero__profile-img {
     display: inline;
     margin-bottom: 12rem;
-
-    border: sandybrown 8px solid;
 }
 
 .hero_img {
@@ -50,6 +40,4 @@
     object-fit: cover;
     border-radius: 1rem;
     padding: 0.5rem;
-
-    border: solid 6px darkgoldenrod;
 }

@@ -8,6 +8,11 @@ import imageHeroText from "../../assets/images/Herotext/image_heroText.png";
 import logoDavid from "../../assets/images/navbar/logo_david.svg";
 import logoDribbble from "../../assets/images/navbar/logo_dribbble.svg";
 
+// image for SocialLinks
+import socialLinks01 from "../../assets/images/SocialLinks/socialLinks_01.png";
+import socialLinks02 from "../../assets/images/SocialLinks/socialLinks_02.png";
+
+
 // icons Footer
 import iconDribbble from "../../assets/images/icon_footer/icon-dribbble.svg";
 import iconGithub from "../../assets/images/icon_footer/icon-github.svg";
@@ -15,8 +20,14 @@ import iconLinkedin from "../../assets/images/icon_footer/icon-linkedin.svg";
 import iconThreads from "../../assets/images/icon_footer/icon-threads.svg";
 import iconX from "../../assets/images/icon_footer/icon-x.svg";
 
-// image for profile
-import mauro from "../../assets/images/ImageProfile/mauro.png";
+// image for profile (importa todas las imágenes de ImageProfile ordenadas)
+const profileImagesModules = import.meta.glob(
+    "../../assets/images/ImageProfile/*.png",
+    {
+        eager: true,
+        import: "default"
+    }
+);
 
 // images BentoGrid6
 import bento1PhoneHand from "../../assets/images/Bentogrid6/bento-1-phone-hand.png";
@@ -24,18 +35,6 @@ import bento3BancoChileCards from "../../assets/images/Bentogrid6/bento-3-banco-
 import bento2LaptopAngle from "../../assets/images/Bentogrid6/bento-2-laptop-angle.png";
 import bento4PhoneEdge from "../../assets/images/Bentogrid6/bento-4-phone-edge.png";
 
-
-
-
-import bentoFavicon from "../../assets/images/BentoGrid8/favicon-32x32.png";
-import bentoAiContent from "../../assets/images/BentoGrid8/illustration-ai-content.png";
-import bentoAudienceGrowth from "../../assets/images/BentoGrid8/illustration-audience-growth.webp";
-import bentoConsistentSchedule from "../../assets/images/BentoGrid8/illustration-consistent-schedule.webp";
-import bentoCreatePost from "../../assets/images/BentoGrid8/illustration-create-post.webp";
-import bentoFiveStars from "../../assets/images/BentoGrid8/illustration-five-stars.webp";
-import bentoGrowFollowers from "../../assets/images/BentoGrid8/illustration-grow-followers.webp";
-import bentoMultiplePlatforms from "../../assets/images/BentoGrid8/illustration-multiple-platforms.webp";
-import bentoSchedulePosts from "../../assets/images/BentoGrid8/illustration-schedule-posts.webp";
 
 // image for Hero Works
 import heroWork from "../../assets/images/HeroImages/image_.png";
@@ -50,13 +49,29 @@ export const TEXT_HERO = {
     subtitle: "Mi trabajo",
 };
 
-// Segundo Herotext (ejemplo para HomePage)
+// Segundo Herotext 
 export const TEXT_HERO_SECOND = {
     title: "De los Primeros",
     image: imageHeroText,
     titleEnd: "Pasos",
     subtitle: "Mi Vida como Creador Digital",
 };
+
+// Texts SocialLinks
+export const TEXT_SOCIAL_LINKS = {
+    card1: {
+        title: "Sobre mí",
+        subtitle: "Revisa mi CV",
+        image: socialLinks01,
+    },
+    card2: {
+        title: "David Huenteleo",
+        handle: "@DavidHuenteleo",
+        description: "Historias y aprendizaje que comparto cada día",
+        image: socialLinks02,
+    },
+};
+
 
 
 export const TEXT_GRID6_WORK = [
@@ -121,16 +136,39 @@ export const HERO_IMG = {
 // images BentoGrid8.jsx
 export const PROFILE_IMG = {
     title: "Images_profile",
-    subtitle: "Reimagine Your Space with Expert Renovation Services",
-    images: [
-        mauro,
-    ],
+    images: Object.keys(profileImagesModules)
+        .sort()
+        .map((key) => profileImagesModules[key]),
 };
 
 // Navbar icons
 export const NAVBAR_ICONS = {
     left: logoDavid,
     right: logoDribbble,
+};
+
+// HeroWorks por proyecto
+export const PROJECTS_HERO = {
+    betterfly: {
+        title: "Betterfly",
+        subtitle: "Descripción del\nproyecto Betterfly",
+    },
+    birdi: {
+        title: "Marketplace con Delivery\nde última milla",
+        subtitle: "UI & UX Designer, Visual.",
+    },
+    bch: {
+        title: "Experiencia web en el\nsector financiero",
+        subtitle: "Visual designer",
+    },
+    phero: {
+        title: "Phero",
+        subtitle: "Descripción del\nproyecto Phero",
+    },
+    entrepreneurs: {
+        title: "Entrepreneurs",
+        subtitle: "Proyectos y aprendizajes",
+    },
 };
 
 

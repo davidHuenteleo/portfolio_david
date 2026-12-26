@@ -22,6 +22,7 @@ export const HomePage = () => {
         <BentoGrid6 />
 
         <Herotext
+          className="herotext--second"
           title={TEXT_HERO_SECOND.title}
           image={TEXT_HERO_SECOND.image}
           titleEnd={TEXT_HERO_SECOND.titleEnd}

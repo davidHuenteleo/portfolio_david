@@ -45,21 +45,21 @@ export const Navbar = () => {
   return (
     <nav className="wrapper has-padding">
 
-        <div className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
+      <div className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
 
-          {/* Icono izquierda */}
-          <div className="navbar__icon navbar__icon--left">
-            <IconLeft />
-          </div>
-
-          {/* Componente central */}
-          <SlideTabs />
-
-          {/* Icono derecha */}
-          <div className="navbar__icon navbar__icon--right">
-            <IconRight />
-          </div>
+        {/* Icono izquierda */}
+        <div className="navbar__icon navbar__icon--left">
+          <IconLeft />
         </div>
+
+        {/* Componente central */}
+        <SlideTabs />
+
+        {/* Icono derecha */}
+        <div className="navbar__icon navbar__icon--right">
+          <IconRight />
+        </div>
+      </div>
 
     </nav>
   )
@@ -77,7 +77,7 @@ const IconRight = () => {
 
 const routes = [
   { to: '/', label: 'Inicio' },
-  { to: '/#ContactMe', label: 'Trabajos', scrollTo: 'ContactMe' },
+  { to: '/#Herotext', label: 'Trabajos', scrollTo: 'Herotext' },
   { to: '/sobre-mi', label: 'Sobre mì' },
   { to: '/Entrepreneurs', label: 'Entrepreneurs' }
 ]
@@ -125,6 +125,12 @@ const Tab = ({ children, to, setPosition, scrollTo }) => {
       scrollTo &&
       location.pathname === '/' &&
       location.hash === `#${scrollTo}`;
+
+    if (to === '/' && location.pathname === '/') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     if (alreadyOnTarget) {
       event.preventDefault();
